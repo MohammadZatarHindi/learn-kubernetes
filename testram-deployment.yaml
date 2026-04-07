@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: synergychat-testram
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: synergychat-testram
+  template:
+    metadata:
+      labels:
+        app: synergychat-testram
+    spec:
+      containers:
+        - image: bootdotdev/synergychat-testram:latest
+          name: synergychat-testram
+          resources:
+            requests:
+              memory: 40000Mi
+            limits:
+              memory: 40000Mi
